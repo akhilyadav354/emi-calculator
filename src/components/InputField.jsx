@@ -1,0 +1,13 @@
+export default function InputField({ id, label, hint, error, children }) {
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      {children}
+      {error ? (
+        <p className="field-error" id={`${id}-error`} role="alert">{error}</p>
+      ) : (
+        <p className="field-hint" id={`${id}-hint`}>{hint}</p>
+      )}
+    </div>
+  );
+}
